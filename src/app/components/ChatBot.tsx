@@ -1,4 +1,4 @@
-"use client"; // This component needs to be a client component
+"use client"; 
 
 import React, { useState, useRef, useEffect } from "react";
 

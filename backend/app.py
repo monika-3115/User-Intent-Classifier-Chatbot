@@ -7,13 +7,11 @@ import gc
 
 app = Flask(__name__)
 
-# Fixed CORS - separate URLs properly and remove trailing slash
 CORS(app, origins=[
     "http://localhost:3000", 
     "https://chat-bot-intent-classifier-efrs-j1quwzj2p.vercel.app"
 ])
 
-# Global variables for lazy loading to save memory
 model = None
 tokenizer = None
 id2label = None
@@ -27,7 +25,6 @@ def load_model():
         try:
             MODEL_NAME = "Sreecharan1289/intent-model"
             
-            # Load tokenizer and model
             tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
             model = AutoModelForSequenceClassification.from_pretrained(MODEL_NAME)
             
@@ -36,14 +33,12 @@ def load_model():
             
             torch.set_num_threads(1)
             
-            # Use the model's id2label mapping
             id2label = model.config.id2label
             print("Model loaded successfully!")
             print(f"Labels: {id2label}")
             
         except Exception as e:
             print(f"Error loading model: {e}")
-            # Fallback response
             model = "fallback"
             tokenizer = "fallback"
             id2label = {0: "flight", 1: "airfare", 2: "ground_service"}
@@ -62,7 +57,6 @@ def home():
 @app.route('/predict', methods=['POST'])
 def predict():
     try:
-        # Load model on first request
         load_model()
         
         data = request.json
@@ -71,7 +65,6 @@ def predict():
         if not user_text:
             return jsonify({"error": "No message provided"}), 400
         
-        # If model loading failed, return fallback response
         if model == "fallback":
             return jsonify({
                 "intent": "flight",
@@ -79,7 +72,6 @@ def predict():
                 "message": "Using fallback classification"
             })
         
-        # Tokenize input
         inputs = tokenizer(
             user_text, 
             return_tensors="pt", 
@@ -88,10 +80,8 @@ def predict():
             max_length=128
         )
         
-        # Ensure everything is on CPU
         inputs = {k: v.to('cpu') for k, v in inputs.items()}
         
-        # Inference
         with torch.no_grad():
             outputs = model(**inputs)
             probs = torch.nn.functional.softmax(outputs.logits, dim=-1)
@@ -99,10 +89,8 @@ def predict():
             confidence = confidence.item()
             pred_id = pred_id.item()
         
-        # Get predicted label
         predicted_intent = id2label.get(pred_id, "unknown")
         
-        # Clean up memory
         cleanup_memory()
         
         result = {
@@ -129,5 +117,4 @@ if __name__ == '__main__':
     print("Starting ATIS Intent Classification API...")
     print(f"Running on port: {port}")
     
-    # Don't load model at startup to save memory
     app.run(host="0.0.0.0", port=port, debug=False)

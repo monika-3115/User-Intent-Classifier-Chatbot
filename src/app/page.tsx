@@ -83,7 +83,6 @@ export default function HomePage() {
 
   return (
     <>
-      {/* Background with airplane image */}
       <div
         className="fixed inset-0 bg-cover bg-center bg-no-repeat opacity-25 z-0 pointer-events-none"
         style={{ backgroundImage: 'url("/assets/aeroplane.jpg")' }}
@@ -94,7 +93,6 @@ export default function HomePage() {
 <header className={`relative ${isChatbotOpen ? 'z-10' : 'z-20'} bg-gradient-to-r from-slate-900/90 via-gray-800/90 to-zinc-900/90 backdrop-blur-md shadow-2xl border-b border-white/10 rounded-b-2xl`}>
   <div className="container mx-auto px-6 py-4">
     <div className="flex items-center justify-center space-x-3">
-      {/* Optional: Add an icon */}
       <div className="w-8 h-8 bg-gradient-to-br from-blue-400 to-purple-500 rounded-lg flex items-center justify-center">
         <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
@@ -110,7 +108,6 @@ export default function HomePage() {
 
 
       <div className="relative flex flex-col items-center text-center overflow-hidden z-10">
-        {/* Main ATIS content with typing animation - First section */}
         <div className="min-h-screen flex items-center justify-center">
           <div className="max-w-10xl text-center px-7">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 mb-8 drop-shadow-lg">
@@ -126,10 +123,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Second section - Classification of Intents and Carousel */}
         <div className="w-full min-h-screen flex flex-col justify-center py-16">
-          {/* Section Title for Carousel */}
-{/* Section Title for Carousel */}
 <div className="w-full text-center mb-12 px-4">
   <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-4 drop-shadow-md">
     Classification of Intents
@@ -138,7 +132,6 @@ export default function HomePage() {
 </div>
 
 
-          {/* Horizontal Sliding Carousel Section */}
           <div className="relative w-full max-w-6xl mb-16 px-4 mx-auto">
             <div className="overflow-hidden rounded-xl">
               <div
@@ -165,7 +158,6 @@ export default function HomePage() {
                 ))}
               </div>
             </div>
-            {/* Carousel Navigation Arrows */}
             <button
               onClick={prevCard}
               className="absolute left-4 top-1/2 -translate-y-1/2 bg-gray-800 bg-opacity-50 text-white p-3 rounded-full z-20 hover:bg-opacity-75 transition-colors"
@@ -195,7 +187,6 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Chatbot Toggle Button - Bottom Right */}
         {!isChatbotOpen && (
           <button
             onClick={() => setIsChatbotOpen(true)}
@@ -206,7 +197,6 @@ export default function HomePage() {
           </button>
         )}
 
-        {/* Chatbot Overlay */}
         {isChatbotOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-end bg-black bg-opacity-60 transition-opacity duration-300">
             <div className="relative h-full flex items-center justify-end p-4">
